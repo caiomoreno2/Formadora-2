@@ -1,90 +1,209 @@
-/* src/app/sobre/sobre.page.scss */
+/* ============================================ */
+/*               CORES BASE FUTURISTAS          */
+/* ============================================ */
 
-/* Estilos para o Card principal (Descrição do App) */
+:root {
+    --neo-primary: #7b2ff7;
+    --neo-secondary: #00e5ff;
+    --neo-glow: #8f00ff;
+    --neo-bg: rgba(255, 255, 255, 0.15);
+    --neo-focus: #00e5ff;
+}
+
+
+/* ============================================ */
+/*                CARD PRINCIPAL                */
+/* ============================================ */
+
 ion-card {
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    border-radius: 12px;
-    padding: 5px;
+    backdrop-filter: blur(14px);
+    background: rgba(21, 71, 179, 0.1);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+    }
 }
 
 ion-card-title {
     font-weight: 700;
-    font-size: 1.5rem;
-    color: var(--ion-color-primary);
+    font-size: 1.7rem;
+    background: linear-gradient(90deg, var(--neo-primary), var(--neo-secondary));
+    -webkit-background-clip: text;
+    color: white;
+    letter-spacing: 1px;
 }
 
-/* Estilos para os divisores de item (Títulos das Seções) */
+
+/* ============================================ */
+/*                DIVISORES                     */
+/* ============================================ */
+
 ion-item-divider {
-    --background: var(--ion-color-light); /* Garante a cor de fundo cinza claro */
-    font-weight: 600;
-    font-size: 1rem;
-    color: var(--ion-color-dark);
-    margin-top: 20px;
-    border-radius: 8px;
-    
+    --background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 10px 14px;
+    margin-top: 28px;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+
     ion-icon {
-        font-size: 1.2rem;
-        vertical-align: middle;
-        margin-right: 5px;
+        font-size: 1.4rem;
+        margin-right: 10px;
+
+        color: var(--neo-secondary);
+        filter: drop-shadow(0 0 6px var(--neo-glow));
+        
+        /* === ANIMAÇÕES DOS ÍCONES === */
+        animation: floatIcon 3s ease-in-out infinite,
+                   colorShift 4s linear infinite;
+        transition: transform .3s ease;
+
+        &:hover {
+            transform: scale(1.3) rotate(12deg);
+            filter: drop-shadow(0 0 10px var(--neo-secondary));
+        }
     }
 }
 
-/* Estilos para as listas e itens */
+
+/* ============================================ */
+/*                LISTA GERAL                   */
+/* ============================================ */
+
 ion-list {
-    background: none; /* Remove o fundo branco padrão do ion-list */
+    background: transparent;
 }
 
 ion-item {
     --padding-start: 0;
     --inner-padding-end: 0;
+
+    transition: background .25s ease, transform .25s ease;
+
+    &:hover {
+        --background: rgba(255,255,255,0.08);
+        transform: translateX(4px);
+    }
 }
 
-/* Estilo específico para a lista de Desenvolvedores */
-ion-list:last-of-type {
-    margin-top: 10px;
-}
 
-/* Estilo para os cards dos membros (Desenvolvedores) */
+/* ============================================ */
+/*           LISTA DOS DESENVOLVEDORES          */
+/* ============================================ */
+
 ion-item:has(ion-avatar) {
-    --background: #fff;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    --border-radius: 10px; /* Garante que o item seja arredondado */
-    
+    --background: rgba(123, 47, 247, 0.15);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    --border-radius: 16px;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    border-left: 4px solid var(--neo-primary);
+    border-right: 4px solid var(--neo-secondary);
+
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+
     ion-label h2 {
-        font-weight: 600;
-        font-size: 1.1em;
-        margin-bottom: 2px;
+        font-weight: 700;
+        font-size: 1.2em;
+        color: white;
+        margin-bottom: 4px;
     }
     
     ion-label p {
-        color: var(--ion-color-medium);
+        color: #eaeaea;
+        opacity: .9;
+    }
+
+    /* Ícone dentro dos perfis */
+    ion-icon {
+        animation: iconPulse 3s infinite alternate;
     }
 }
 
 
-/* Estilo para os Avatares (Iniciais do nome) */
+/* ============================================ */
+/*                 AVATARES                     */
+/* ============================================ */
+
 ion-avatar {
-    --border-radius: 50%; /* Garante que o avatar seja redondo */
-    width: 45px;
-    height: 45px;
-    background-color: var(--ion-color-primary); /* Fundo colorido */
-    color: white; /* Cor do texto (inicial) */
+    --border-radius: 50%;
+    width: 52px;
+    height: 52px;
+
+    background: linear-gradient(135deg, var(--neo-primary), var(--neo-secondary));
+    color: white;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+
+    font-size: 1.3rem;
     font-weight: bold;
-    margin-right: 15px;
+
+    margin-right: 20px;
+    border: 2px solid rgba(255,255,255,0.4);
+
+    box-shadow: 0 0 12px var(--neo-glow);
+
+    animation: avatarGlow 4s ease-in-out infinite;
 }
 
-/* Ajuste fino para os itens de Informações Acadêmicas */
+
+/* ============================================ */
+/*        TEXTO DE INFORMAÇÕES ACADÊMICAS       */
+/* ============================================ */
+
 ion-item ion-label {
     font-weight: 500;
+    color: #fff;
 }
 
 ion-item ion-text {
     font-weight: 600;
-    color: var(--ion-color-dark);
+    color: var(--neo-secondary);
+}
+
+
+
+/* ============================================ */
+/*               ANIMAÇÕES FUTURISTAS           */
+/* ============================================ */
+
+@keyframes floatIcon {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(4deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes colorShift {
+    0% { color: var(--neo-secondary); }
+    50% { color: var(--neo-primary); }
+    100% { color: #00f5ff; }
+}
+
+@keyframes iconPulse {
+    from { transform: scale(1); filter: drop-shadow(0 0 4px var(--neo-secondary)); }
+    to { transform: scale(1.15); filter: drop-shadow(0 0 10px var(--neo-primary)); }
+}
+
+@keyframes avatarGlow {
+    0% { box-shadow: 0 0 6px var(--neo-primary); }
+    50% { box-shadow: 0 0 16px var(--neo-secondary); }
+    100% { box-shadow: 0 0 6px var(--neo-glow); }
 }

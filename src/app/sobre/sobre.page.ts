@@ -50,7 +50,7 @@ interface Membro {
 export class SobrePage implements OnInit {
 
   // ... (O restante das suas propriedades e o construtor ficam iguais)
-  nomeApp: string = "Clima Fácil";
+  nomeApp: string = "Easy Weather";
   descricaoApp: string = "Aplicativo mobile para consulta de clima em tempo real e sugestão de vestuário, utilizando autenticação e histórico local.";
   apiUsada: string = "OpenWeatherMap API";
   recursoNativo: string = "Sistema de Arquivos para armazenamento do Histórico de Buscas (Requisito Mínimo)";
@@ -60,14 +60,12 @@ export class SobrePage implements OnInit {
   modulo: string = "Mobile";
   ano: string = "2025";
   semestre: string = "4";
-  professor: string = "Charles Bastos";
+  professor: string = "Vinicius Pinto da Silva";
 
   // Membros do Grupo
   membros: Membro[] = [
-    { nome: "Danilo César", matricula: "20250001", funcao: "Líder do Projeto" },
-    { nome: "Felipe Gabriel", matricula: "20250002", funcao: "Desenvolvedor Mobile" },
-    { nome: "Miguel Lourenço", matricula: "20250003", funcao: "Desenvolvedor Mobile" },
-    { nome: "João Marcelo", matricula: "20250004", funcao: "Desenvolvedor Mobile" }
+    { nome: "Caio Moreno", matricula: "24110313", funcao: "" },
+  
   ];
 
   constructor() { }
