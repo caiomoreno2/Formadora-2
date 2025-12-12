@@ -18,7 +18,7 @@ import { HistoricoService, HistoricoBusca } from '../services/historico.service'
 
 import { 
   IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, 
-  IonMenu, IonMenuButton, IonList, IonItem, IonInput, IonLabel, IonCard, IonCardHeader, 
+  IonMenuButton, IonList, IonItem, IonInput, IonLabel, IonCard, IonCardHeader, 
   IonCardTitle, IonCardContent, AlertController, LoadingController, IonText,
   IonGrid, IonRow, IonCol 
 } from '@ionic/angular/standalone';
@@ -56,7 +56,7 @@ addIcons({
   styleUrls: ['./inicial.page.scss'],
   imports: [
     CommonModule, FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, IonButton, 
-    IonIcon, IonButtons, IonMenu, IonMenuButton, IonList, IonItem, IonInput, IonLabel, 
+    IonIcon, IonButtons, IonMenuButton, IonList, IonItem, IonInput, IonLabel, 
     IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonText, RouterModule,
     IonGrid, IonRow, IonCol, HttpClientModule // <--- NOVO: HttpClientModule para a geolocalização
   ]

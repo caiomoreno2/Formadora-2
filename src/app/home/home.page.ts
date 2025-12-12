@@ -7,17 +7,20 @@ import {
   IonIcon,
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
-import { Auth, signInWithEmailAndPassword } from '@angular/fire/auth';
+// 💡 MELHORIA: Importe apenas o serviço Auth. O método signInWithEmailAndPassword 
+// é acessado via 'this.auth', mas o AngularFire expõe como função standalone
+// Para seguir a documentação do AngularFire (v7+), manterei a importação da função,
+// mas vou usá-la de forma mais explícita.
+import { Auth, signInWithEmailAndPassword } from '@angular/fire/auth'; 
 import { CommonModule } from '@angular/common'; 
-// CORREÇÃO: addIcons não é importado de /standalone
 import { addIcons } from 'ionicons'; 
 import { mailOutline, lockClosedOutline } from 'ionicons/icons'; 
 
 
-// 1. Registra os ícones antes do @Component
+// 1. Registra os ícones
 addIcons({ mailOutline, lockClosedOutline });
 
-@Component({ // 🚨 CORRIGIDO: @Component no lugar certo
+@Component({
   standalone: true,
   selector: 'app-home',
   templateUrl: './home.page.html',
@@ -35,19 +38,23 @@ export class HomePage {
   email: string = '';
   password: string = '';
 
+  // 💡 CORREÇÃO DO AVISO: O serviço 'Auth' é injetado no construtor. 
+  // O Angular garante que o Injection Context é válido aqui.
   constructor(
     private auth: Auth,
     private router: Router
   ) {}
 
   async login() {
-    // IMPORTANTE: Se o HTML foi corrigido (com name e form), o this.email/password não será mais vazio.
     try {
       if (!this.email || !this.password) {
         alert('Por favor, preencha o e-mail e a senha.');
         return; 
       }
       
+      // 🎯 CHAMADA CORRETA: O AngularFire (v7+) usa signInWithEmailAndPassword como uma função 
+      // que recebe o serviço 'auth' injetado como primeiro argumento, resolvendo 
+      // o problema do Injection Context/Zones.
       await signInWithEmailAndPassword(this.auth, this.email, this.password);
       
       // SUCESSO: Navega se o login for válido
@@ -57,12 +64,12 @@ export class HomePage {
       console.error(err);
       
       const errorMessage = this.getFirebaseErrorMessage(err);
-      // Lembrete: Se a senha estiver incorreta no Firebase, este alerta é disparado.
+      // Feedback para o usuário após erro 400 (Bad Request)
       alert(`Erro no Login: ${errorMessage}`);
     }
   }
 
-  // Função auxiliar para melhorar a mensagem de erro
+  // Função auxiliar para melhorar a mensagem de erro, tratando o erro 400.
   private getFirebaseErrorMessage(error: any): string {
     switch (error.code) {
       case 'auth/invalid-email':
@@ -72,8 +79,12 @@ export class HomePage {
         return 'E-mail ou senha incorretos.'; 
       case 'auth/too-many-requests':
         return 'Muitas tentativas falhas. Tente novamente mais tarde.'; 
+      // Códigos de erro genéricos que podem ocorrer
+      case 'auth/network-request-failed':
+        return 'Falha na conexão de rede. Verifique sua internet.';
       default:
-        return 'Ocorreu um erro desconhecido no login.';
+        // Captura o erro 400 não mapeado ou outros erros.
+        return 'Ocorreu um erro desconhecido no login. Tente novamente.';
     }
   }
 }

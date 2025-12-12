@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { 
   // ADIÇÃO dos componentes que faltavam: BackButton, Card, Note, etc.
   IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, 
-  IonLabel, IonIcon, IonButtons, IonMenuButton, IonText, 
+  IonLabel, IonIcon, IonButtons, 
   IonBackButton, IonCard, IonCardHeader, IonCardTitle, IonNote 
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
@@ -26,7 +26,7 @@ import { Observable } from 'rxjs';
   imports: [
     // CORREÇÃO: Todos os componentes Ion usados no HTML devem estar listados aqui
     IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, 
-    IonLabel, IonIcon, IonButtons, IonMenuButton, IonText, 
+    IonLabel, IonIcon, IonButtons, 
     IonBackButton, IonCard, IonCardHeader, IonCardTitle, IonNote, 
     CommonModule, FormsModule
   ]

@@ -1,18 +1,13 @@
 export const environment = {
   production: false,
-  
-  // CHAVE DA OPENWEATHERMAP (necessária para ClimaService)
-  openWeatherApiKey: '1400cd7fc0a795e68dd061c39c1cd13f', 
-
-  // CONFIGURAÇÃO DO FIREBASE (necessária para main.ts)
-  // Renomeado de 'firebase' para 'firebaseConfig' para o AngularFire
   firebaseConfig: {
-    apiKey: "AIzaSyBbRa_cXIPVwEnjqGh2qBQBVqM_rWvc3kw",
-    authDomain: "formadora-953bc.firebaseapp.com",
-    projectId: "formadora-953bc",
-    storageBucket: "formadora-953bc.firebasestorage.app",
-    messagingSenderId: "830614100468",
-    appId: "1:830614100468:web:f52f14ce36d0ebc56201a1",
-    measurementId: "G-2QH268VHSV"
-  }
+    apiKey: "AIzaSyDoA4yV2eCeSYF711aXGlWZfB7zubWQBgEU",
+    authDomain: "clima-app-7f6ca.firebaseapp.com",
+    projectId: "clima-app-7f6ca",
+    storageBucket: "clima-app-7f6ca.appspot.com",
+    messagingSenderId: "144464208852",
+    appId: "1:144464208852:web:e566f8551a638b1f78a081",
+    measurementId: "G-KB1LE2JV2X"
+  },
+    openWeatherApiKey: "AIzaSyDoA4yV2eCeSYF711aXGlWZfB7zubWQBgEU"
 };
